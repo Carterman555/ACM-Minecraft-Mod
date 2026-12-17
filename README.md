@@ -14,20 +14,20 @@ by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Requirements
 
-- Java 21
-- Gradle 9.7.1 or a compatible Gradle installation
+- Java 21 (JDK)
 - Minecraft 1.21.1
 - Fabric Loader and Fabric API, downloaded by Gradle during the build
 
-The repository currently does not include a Gradle wrapper. If one is added,
-prefer `gradlew.bat` on Windows and `./gradlew` on macOS/Linux.
+You don't need to install Gradle. The repository includes a Gradle wrapper
+that downloads the right version the first time it runs. Use `./gradlew` on
+macOS/Linux and `gradlew.bat` on Windows.
 
 ## Build the mod
 
 From the repository root, run:
 
-```powershell
-gradle build
+```sh
+./gradlew build
 ```
 
 The remapped JAR is created in `build/libs/`. The exact filename follows
@@ -50,13 +50,13 @@ On Windows, the default mods directory is:
 
 Run the isolated Fabric development client with:
 
-```powershell
-gradle runClient
+```sh
+./gradlew runClient
 ```
 
 Resource-only changes can usually be reloaded with `F3+T`. Java code,
 registries, and entrypoint changes require stopping and rerunning
-`gradle runClient`. Minecraft does not reliably replace loaded mod classes
+`./gradlew runClient`. Minecraft does not reliably replace loaded mod classes
 while a game is running.
 
 ## Repository layout
@@ -66,6 +66,8 @@ while a game is running.
 ├── build.gradle                    Gradle and Fabric Loom configuration
 ├── gradle.properties               Minecraft, Fabric, and mod versions
 ├── settings.gradle                 Gradle project and plugin repositories
+├── gradlew, gradlew.bat            Gradle wrapper scripts
+├── gradle/wrapper/                 Gradle wrapper JAR and version settings
 ├── .gitignore                      Local caches, builds, logs, and IDE files
 ├── LICENSE                         MIT license
 ├── README.md                       Project and development documentation
